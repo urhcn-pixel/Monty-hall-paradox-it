@@ -178,6 +178,7 @@ void loop() {
     } else {
     digitalWrite(17, HIGH);
     //defeat = defeat + 1;
+    victorious = false;
     }
     
   if(victorious){
