@@ -5,7 +5,7 @@ unsigned long start_millis;   //inizio millis
 unsigned long end_millis;  //fine millis
 int random_number;    //numero casuale
 int d_time;    //differenza del tempo
-int cycles;    //numero dei giochi
+//int cycles;    //numero dei giochi
 int choice;    //pin porta scelta
 int random_ledpin;    //pin casuale, che poi accende led giusto
 int chosen_ledpin;    //pin porta scelta
@@ -16,8 +16,8 @@ int first_choice;   //prima scelta
 int last_choice;   //ultima valida seconda scelta
 int not_changed;    //vittoria senza cambio
 int changed;    //vittoria con scelta cambiata
-int victory;    //numero delle vittorie
-int defeat;    //numero delle sconfitte
+//int victory;    //numero delle vittorie
+//int defeat;    //numero delle sconfitte
 boolean victorious; //vittoria (true/false)
 int not_changed_percent;    //percentualità delle vittorie senza cambiare scelta
 int changed_percent;    //percentualità delle vittorie con cambio della scelta
@@ -46,13 +46,13 @@ void setup() {
   pinMode(18, OUTPUT);    //livello led 2
   pinMode(19, OUTPUT);    //livello led 3
   random_number = 0;
-  cycles = 0;
+  //cycles = 0;
   choice = 0;
   random_ledpin = 3;
   not_changed = 0;
   changed = 0;
-  victory = 0;
-  defeat = 0;
+  //victory = 0;
+  //defeat = 0;
   not_changed_cycles = 0;
   changed_cycles = 0;
 }
@@ -62,7 +62,7 @@ void loop() {
 //--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 // Primo livello, generiamo il numero casuale con misurare il tempo, quando il pulsante e premuto
 
-  cycles = cycles + 1;
+  //cycles = cycles + 1;
   
   while(digitalRead(5) == HIGH){}
   start_millis = millis();
@@ -114,7 +114,7 @@ void loop() {
 // Secondo livello, gia iniziato con uscire dal while loop di sopra, quando abbiamo premuto il pulsante sul pin 5, di nuovo misuriamo il numero casuale con il stesso metodo di sopra, sta volta generiamo il numero tra 0 e 1
   
   start_millis = millis();
-  Serial.println("opening wrong port: ...");
+  //Serial.println("opening wrong port: ...");
     
   delay(30);
   while(digitalRead(5) == LOW){}
@@ -173,11 +173,11 @@ void loop() {
   digitalWrite(random_ledpin, HIGH);
   if(random_number == choice){
     digitalWrite(13, HIGH);
-    victory = victory + 1;
+    //victory = victory + 1;
     victorious = true;
     } else {
     digitalWrite(17, HIGH);
-    defeat = defeat + 1;
+    //defeat = defeat + 1;
     }
     
   if(victorious){
