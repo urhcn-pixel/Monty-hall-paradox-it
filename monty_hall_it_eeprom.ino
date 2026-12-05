@@ -73,18 +73,9 @@ void setup() {
   if (changed_cycles != 0){
     changed_percent = (changed * 100) / changed_cycles;
   }
+    Serial.println("EEPROM");
+    output();
     
-    Serial.println("Percentuale di vittorie cambiando o non cambiando porta");
-    Serial.print("Cambiata:\t");
-    Serial.print(changed_percent);
-    Serial.print("%\t\tNon cambiata:\t");
-    Serial.print(not_changed_percent);
-    Serial.println("%");
-    Serial.println("Numero di partite giocate per ciascuna modalità");
-    Serial.print("Cambiata:\t");
-    Serial.print(changed_cycles);
-    Serial.print("\t\tNon cambiata:\t");
-    Serial.println(not_changed_cycles);
     } else {
       not_changed_cycles = 0;
       changed_cycles = 0;
@@ -106,55 +97,20 @@ void loop() {
 // Primo livello, generiamo il numero casuale con misurare il tempo, quando il pulsante e premuto
 
   //cycles = cycles + 1;
-  //Quando vuoi salvare (funzione get()), devi premere pulsanti 0 e 1 per 3 secondi, le luci verdi segnalano il compimento dell processo
+  //Quando vuoi salvare (funzione get()), devi premere pulsanti 0 e 1 per 2 secondi, le luci verdi segnalano il compimento dell processo
   while(digitalRead(5) == HIGH){
-    if(digitalRead(6) == LOW && digitalRead(7) == LOW && digitalRead(8) == HIGH){
-     delay(3000);
-     if(digitalRead(6) == LOW && digitalRead(7) == LOW && digitalRead(8) == HIGH){
+    start_millis = millis();
+    while(digitalRead(6) == LOW && digitalRead(7) == LOW && digitalRead(8) == HIGH){
+     if(millis() - start_millis >= 2000){
       get();
-      digitalWrite(2, HIGH);
-      digitalWrite(3, HIGH);
-      digitalWrite(4, HIGH);
-      delay(200);
-      digitalWrite(2, LOW);
-      digitalWrite(3, LOW);
-      digitalWrite(4, LOW);
-      delay(400);
-      digitalWrite(2, HIGH);
-      digitalWrite(3, HIGH);
-      digitalWrite(4, HIGH);
-      delay(200);
-      digitalWrite(2, LOW);
-      digitalWrite(3, LOW);
-      digitalWrite(4, LOW);
+      break;
      }
     }
-    //Quando vuoi pulire (funzione reset()), devi premere pulsanti 0 e 2, le luci rossi segnalano il compimento dell processo
-    if(digitalRead(6) == LOW && digitalRead(7) == HIGH && digitalRead(8) == LOW){
-     delay(3000);
-     if(digitalRead(6) == LOW && digitalRead(7) == HIGH && digitalRead(8) == LOW){
+    //Quando vuoi pulire (funzione reset()), devi premere pulsanti 0 e 2 per 2 secondi, le luci rossi segnalano il compimento dell processo
+    while(digitalRead(6) == LOW && digitalRead(7) == HIGH && digitalRead(8) == LOW){
+     if(millis() - start_millis >= 2000){
       reset();
-      not_changed_cycles = 0;
-      changed_cycles = 0;
-      changed = 0;
-      not_changed = 0;
-      changed_percent = 0;
-      not_changed_percent = 0;
-      digitalWrite(14, HIGH);
-      digitalWrite(15, HIGH);
-      digitalWrite(16, HIGH);
-      delay(200);
-      digitalWrite(14, LOW);
-      digitalWrite(15, LOW);
-      digitalWrite(16, LOW);
-      delay(400);
-      digitalWrite(14, HIGH);
-      digitalWrite(15, HIGH);
-      digitalWrite(16, HIGH);
-      delay(200);
-      digitalWrite(14, LOW);
-      digitalWrite(15, LOW);
-      digitalWrite(16, LOW);
+      break; 
      }
     }
     
@@ -299,19 +255,7 @@ void loop() {
     changed_percent = (changed * 100) / changed_cycles;    //percentualità delle vittorie con la porta cambiata
   }
 
-
-    Serial.println("Percentuale di vittorie cambiando o non cambiando porta");
-    Serial.print("Cambiata:\t");
-    Serial.print(changed_percent);
-    Serial.print("%\t\tNon cambiata:\t");
-    Serial.print(not_changed_percent);
-    Serial.println("%");
-    Serial.println("Numero di partite giocate per ciascuna modalità");
-    Serial.print("Cambiata:\t");
-    Serial.print(changed_cycles);
-    Serial.print("\t\tNon cambiata:\t");
-    Serial.println(not_changed_cycles);
-
+  output();
   
   delay(50);
   while(digitalRead(5) == LOW){}
@@ -319,6 +263,20 @@ void loop() {
   delay(50);
 }
 
+
+void output() {
+  Serial.println("Percentuale di vittorie cambiando o non cambiando porta");
+  Serial.print("Cambiata:\t");
+  Serial.print(changed_percent);
+  Serial.print("%\t\tNon cambiata:\t");
+  Serial.print(not_changed_percent);
+  Serial.println("%");
+  Serial.println("Numero di partite giocate per ciascuna modalità");
+  Serial.print("Cambiata:\t");
+  Serial.print(changed_cycles);
+  Serial.print("\t\tNon cambiata:\t");
+  Serial.println(not_changed_cycles);
+}
 
 // Per scrivere nell EEPROM i variabili
 void get() {
@@ -328,6 +286,21 @@ void get() {
   EEPROM.put(ncadd, not_changed_cycles);
   EEPROM.put(magicadd, magic);    // Per verificare, quando c'è o non c'è qualcosa nell EEPROM
   Serial.println("Salvato");
+  digitalWrite(2, HIGH);
+  digitalWrite(3, HIGH);
+  digitalWrite(4, HIGH);
+  delay(200);
+  digitalWrite(2, LOW);
+  digitalWrite(3, LOW);
+  digitalWrite(4, LOW);
+  delay(400);
+  digitalWrite(2, HIGH);
+  digitalWrite(3, HIGH);
+  digitalWrite(4, HIGH);
+  delay(200);
+  digitalWrite(2, LOW);
+  digitalWrite(3, LOW);
+  digitalWrite(4, LOW);
   }
 
 // Per pulire i variabili dall EEPROM
@@ -337,5 +310,26 @@ void reset() {
   EEPROM.put(ccadd, 0);
   EEPROM.put(ncadd, 0);
   EEPROM.put(magicadd, 0);    // Per verificare, quando c'è o non c'è qualcosa nell EEPROM
+  not_changed_cycles = 0;
+  changed_cycles = 0;
+  changed = 0;
+  not_changed = 0;
+  changed_percent = 0;
+  not_changed_percent = 0;
   Serial.println("Pulito");
+  digitalWrite(14, HIGH);
+  digitalWrite(15, HIGH);
+  digitalWrite(16, HIGH);
+  delay(200);
+  digitalWrite(14, LOW);
+  digitalWrite(15, LOW);
+  digitalWrite(16, LOW);
+  delay(400);
+  digitalWrite(14, HIGH);
+  digitalWrite(15, HIGH);
+  digitalWrite(16, HIGH);
+  delay(200);
+  digitalWrite(14, LOW);
+  digitalWrite(15, LOW);
+  digitalWrite(16, LOW);
   }
