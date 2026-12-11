@@ -7,8 +7,8 @@ Gioco con tre livelli:
   I scegli: scegli una delle tre possibilità, si accende LED gialo, premi avanti
   
   II cambia: il LED rosso mostra una delle possibilità, che non e giusta,
-  possiamo scegliere tra la porta che non abbiamo scelto (e non sono quella mostrata
-  dal LED rosso) o possiamo proseguire senza cambiare la scelta, premi avanti
+  possiamo scegliere tra la porta che non abbiamo scelto  o possiamo proseguire 
+  senza cambiare la scelta, premi avanti
 
   III fine: il LED verde mostra la porta giusta, sopra si accende LED verde, che ci mostra,
   che abbiamo vinto, in altro caso si accende LED rosso. Per iniziare nuovo gioco premi avanti
